@@ -368,27 +368,17 @@ class _UpcomingAppointmentDetailsScreenState
   }
 
   Future<void> _openGarageContact(BuildContext context) async {
+    const String garagePhone = '0726385177';
     try {
-      final odooService = Provider.of<BaseOdooService>(context, listen: false);
-      final compMap = await odooService.getCompanyLocationDetails();
-      final String phone = compMap?['phone']?.toString() ?? '';
-      final String cleanPhone = phone.replaceAll(RegExp(r'[^\d+]'), '');
-      if (cleanPhone.isNotEmpty) {
-        final Uri telUri = Uri.parse('tel:$cleanPhone');
-        if (await canLaunchUrl(telUri)) {
-          await launchUrl(telUri);
-          return;
-        }
+      final Uri telUri = Uri(scheme: 'tel', path: garagePhone);
+      if (await launchUrl(telUri, mode: LaunchMode.externalApplication)) {
+        return;
       }
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              phone.isNotEmpty
-                  ? 'Please contact garage at: $phone'
-                  : 'Please contact garage at 7 Crystal Crescent, Boksburg to resolve overdue payment.',
-            ),
-            backgroundColor: const Color(0xFF1D1813),
+          const SnackBar(
+            content: Text('Please contact garage at: $garagePhone'),
+            backgroundColor: Color(0xFF1D1813),
           ),
         );
       }
@@ -396,9 +386,7 @@ class _UpcomingAppointmentDetailsScreenState
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              'Please contact garage to resolve your overdue payment.',
-            ),
+            content: Text('Please contact garage at: $garagePhone'),
             backgroundColor: Color(0xFF1D1813),
           ),
         );

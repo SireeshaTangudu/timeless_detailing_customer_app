@@ -26,12 +26,16 @@ class GarageSelectorModal extends StatelessWidget {
     return showModalBottomSheet<GarageLocation>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (context) {
-        return GarageSelectorModal(
-          garages: list,
-          selectedGarage: selectedGarage,
-          onGarageSelected: onGarageSelected,
+        return SafeArea(
+          top: false,
+          child: GarageSelectorModal(
+            garages: list,
+            selectedGarage: selectedGarage,
+            onGarageSelected: onGarageSelected,
+          ),
         );
       },
     );

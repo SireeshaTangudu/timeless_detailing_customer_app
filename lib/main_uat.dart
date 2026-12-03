@@ -6,8 +6,8 @@ void main() async {
     environment: Environment.uat,
     appName: 'Timeless Detailing UAT',
     baseUrl:
-        'https://micahharipersad-timeless-detailing-staging-40117418.dev.odoo.com',
-    db: 'micahharipersad-timeless-detailing-staging-40117418',
+        'https://micahharipersad-timeless-detailing-staging-42550649.dev.odoo.com/odoo',
+    db: 'micahharipersad-timeless-detailing-staging-42550649',
     privacyPolicyUrl:
         'https://micahharipersad-timeless-detailing.odoo.com/privacy-policy',
     termsUrl:

@@ -260,17 +260,20 @@ class _EstimationScreenState extends State<EstimationScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       enableDrag: false,
       backgroundColor: Colors.transparent,
       builder: (ctx) => StatefulBuilder(
         builder: (modalContext, setModalState) {
-          return Container(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(modalContext).viewInsets.bottom + 20,
-              top: 20,
-              left: 20,
-              right: 20,
-            ),
+          return SafeArea(
+            top: false,
+            child: Container(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(modalContext).viewInsets.bottom + 20,
+                top: 20,
+                left: 20,
+                right: 20,
+              ),
             decoration: const BoxDecoration(
               color: Color(0xFF1D1813),
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -559,9 +562,10 @@ class _EstimationScreenState extends State<EstimationScreen> {
                 ],
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
+    ),
     );
   }
 
